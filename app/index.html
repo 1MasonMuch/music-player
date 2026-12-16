@@ -2,14 +2,67 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>app</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Mason's MP3 Player</title>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
- 
-    <div id="app"></div>
+    <div class="mp3-player">
+      <!-- Corner Hardware Screws -->
+      <div class="screw top-left"></div>
+      <div class="screw top-right"></div>
+      <div class="screw bottom-left"></div>
+      <div class="screw bottom-right"></div>
+
+      <!-- Metallic Top Branding & Power LED -->
+      <div class="top-header">
+        <div class="brand-bar">MASON'S <span class="model-tag">X-2000</span></div>
+        <div class="led-indicator" id="power-led" title="Power / Activity"></div>
+      </div>
+
+      <!-- Recessed Screen Bezel -->
+      <div class="bezel">
+        <!-- Backlit LCD Screen -->
+        <div class="lcd-screen">
+          <!-- Glass Reflection Glare -->
+          <div class="screen-glare"></div>
+
+          <div class="status-row">
+            <span id="status">■ STOPPED</span>
+            <span class="eq-bars" id="eq-bars">▂▅▇▃▆</span>
+            <span>128kbps</span>
+            <span class="battery">▮▮▮</span>
+          </div>
+
+          <!-- Classic Scrolling Track Title -->
+          <div class="track-marquee">
+            <span id="track-title">01. Linkin_Park_-_Numb.mp3</span>
+          </div>
+
+          <div class="time-row">
+            <span id="current-time">00:00</span>
+            <div class="progress-container" id="progress-container">
+              <div class="progress-bar" id="progress-bar"></div>
+            </div>
+            <span id="duration">03:07</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactile Control Pad & Volume -->
+      <div class="bottom-deck">
+        <div class="controls">
+          <button id="prev-btn" class="btn" title="Previous">⏮</button>
+          <button id="play-btn" class="btn btn-main" title="Play / Pause">▶ / ❚❚</button>
+          <button id="stop-btn" class="btn" title="Stop">■</button>
+          <button id="next-btn" class="btn" title="Next">⏭</button>
+        </div>
+      </div>
+
+      <!-- Hidden Native Audio Engine -->
+      <audio id="audio-engine" src="your-track.mp3"></audio>
+    </div>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
