@@ -3,63 +3,89 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Mason's MP3 Player</title>
+    <title>Mason SX-5513 Car Deck</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <div class="mp3-player">
-      <!-- Corner Hardware Screws -->
-      <div class="screw top-left"></div>
-      <div class="screw top-right"></div>
-      <div class="screw bottom-left"></div>
-      <div class="screw bottom-right"></div>
-
-      <!-- Metallic Top Branding & Power LED -->
-      <div class="top-header">
-        <div class="brand-bar">MASON'S <span class="model-tag">X-2000</span></div>
-        <div class="led-indicator" id="power-led" title="Power / Activity"></div>
+    <div class="deck-assembly">
+      <!-- Rear Metal Mounting Cage -->
+      <div class="rear-cage" aria-hidden="true">
+        <div class="cage-vent"></div>
+        <div class="cage-slot"></div>
       </div>
 
-      <!-- Recessed Screen Bezel -->
-      <div class="bezel">
-        <!-- Backlit LCD Screen -->
-        <div class="lcd-screen">
-          <!-- Glass Reflection Glare -->
-          <div class="screen-glare"></div>
-
-          <div class="status-row">
-            <span id="status">■ STOPPED</span>
-            <span class="eq-bars" id="eq-bars">▂▅▇▃▆</span>
-            <span>128kbps</span>
-            <span class="battery">▮▮▮</span>
-          </div>
-
-          <!-- Classic Scrolling Track Title -->
-          <div class="track-marquee">
-            <span id="track-title">01. Linkin_Park_-_Numb.mp3</span>
-          </div>
-
-          <div class="time-row">
-            <span id="current-time">00:00</span>
-            <div class="progress-container" id="progress-container">
-              <div class="progress-bar" id="progress-bar"></div>
+      <!-- Main DIN Faceplate -->
+      <div class="outer-bezel">
+        <div class="striped-faceplate">
+          <!-- Left Speaker -->
+          <div class="left-column">
+            <div class="speaker-unit" aria-hidden="true">
+              <div class="speaker-ring">
+                <div class="speaker-cone">
+                  <div class="speaker-dustcap"></div>
+                </div>
+              </div>
             </div>
-            <span id="duration">03:07</span>
+            <div class="card-slot" aria-hidden="true"></div>
+          </div>
+
+          <!-- Center Screen & Button Bank -->
+          <div class="center-bay">
+            <div class="oled-screen">
+              <div class="screen-glare" aria-hidden="true"></div>
+
+              <div class="oled-top">
+                <span class="oled-badge">EQ CLASSIC</span>
+                <span id="status" class="oled-status">STOP</span>
+                <span id="track-index" class="oled-trk">TRK 01</span>
+              </div>
+
+              <div class="oled-main">
+                <span id="track-title" class="oled-title">01. Linkin_Park_-_Numb.mp3</span>
+              </div>
+
+              <div class="oled-bottom">
+                <span id="current-time">00:00</span>
+                <div class="progress-track" id="progress-container">
+                  <div class="progress-fill" id="progress-bar"></div>
+                </div>
+                <span id="duration">03:07</span>
+              </div>
+            </div>
+
+            <div class="model-strip">
+              <span class="model-name">SX-5513 RADIO PLAYER</span>
+              <span class="power-spec">4X60W</span>
+            </div>
+
+            <div class="key-row">
+              <button type="button" id="prev-btn" class="hw-key">PREV</button>
+              <button type="button" id="play-btn" class="hw-key hw-key-accent">PLAY</button>
+              <button type="button" id="pause-btn" class="hw-key">PAUSE</button>
+              <button type="button" id="stop-btn" class="hw-key">STOP</button>
+              <button type="button" id="next-btn" class="hw-key">NEXT</button>
+              <button type="button" id="add-btn" class="hw-key hw-key-plus">+</button>
+              <button type="button" id="fav-btn" class="hw-key hw-key-fav">FAV</button>
+            </div>
+          </div>
+
+          <!-- Right Speaker & Ports -->
+          <div class="right-column">
+            <div class="speaker-unit" aria-hidden="true">
+              <div class="speaker-ring">
+                <div class="speaker-cone">
+                  <div class="speaker-dustcap"></div>
+                </div>
+              </div>
+            </div>
+            <div class="right-ports" aria-hidden="true">
+              <div class="usb-port"></div>
+              <div class="aux-port"></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Tactile Control Pad & Volume -->
-      <div class="bottom-deck">
-        <div class="controls">
-          <button id="prev-btn" class="btn" title="Previous">⏮</button>
-          <button id="play-btn" class="btn btn-main" title="Play / Pause">▶ / ❚❚</button>
-          <button id="stop-btn" class="btn" title="Stop">■</button>
-          <button id="next-btn" class="btn" title="Next">⏭</button>
-        </div>
-      </div>
-
-      <!-- Hidden Native Audio Engine -->
       <audio id="audio-engine" src="your-track.mp3"></audio>
     </div>
 
