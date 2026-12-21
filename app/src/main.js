@@ -1,8 +1,8 @@
 import "./style.css";
 let songs = [
-  { title: 1, src: "public/Stereo_Madness.mp3", favorite: true },
+  { src: "public/Stereo_Madness.mp3", favorite: true },
+
   {
-    title: 2,
     src: "public/Never_Gonna_Give_You_Up.mp3",
     favorite: false,
   },
@@ -16,3 +16,10 @@ const add = document.getElementById("add-btn");
 const fav = document.getElementById("fav-btn");
 
 let current = 0;
+
+function next_song() {
+  current += 1;
+  song[current].src.play;
+}
+
+next.addEventListener("click", handleClick);
